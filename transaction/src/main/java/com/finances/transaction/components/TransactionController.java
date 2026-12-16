@@ -1,6 +1,6 @@
-package com.finances.tracker.controllers;
+package com.finances.transaction.components;
 
-import com.finances.tracker.models.Transaction;
+import com.finances.transaction.models.Transaction;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,7 +12,7 @@ import java.util.UUID;
 
 @RequestMapping ("/transactions")
 @RestController
-public class TrackerController {
+public class TransactionController {
     UUID userId = UUID.randomUUID();
 
     // amount is in cents

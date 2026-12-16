@@ -10,6 +10,6 @@
 
     <modules>
         <module>accounts</module>
-        <module>tracker</module>
+        <module>transaction</module>
     </modules>
 </project>
