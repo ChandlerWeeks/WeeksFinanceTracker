@@ -9,7 +9,7 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>accounts</module>
-        <module>transaction</module>
+        <module>user</module>
+        <module>account</module>
     </modules>
 </project>
