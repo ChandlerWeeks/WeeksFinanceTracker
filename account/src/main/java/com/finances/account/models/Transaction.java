@@ -20,21 +20,21 @@ import com.finances.account.utils.TransactionType;
 @NoArgsConstructor(force = true)
 public class Transaction {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private final UUID id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     @ManyToOne
     @JoinColumn(name = "bank_account_id")
-    private final BankAccount account;
+    private BankAccount bankAccount;
 
-    private final LocalDateTime transactionDate;
-
-    @Enumerated(EnumType.STRING)
-    private final TransactionType type;
+    private LocalDateTime transactionDate;
 
     @Enumerated(EnumType.STRING)
-    private final TransactionCategory category;
+    private TransactionType type;
 
-    private final int amount; // in cents
-    private final String currency;
+    @Enumerated(EnumType.STRING)
+    private TransactionCategory category;
+
+    private int amount; // in cents
+    private String currency;
 }

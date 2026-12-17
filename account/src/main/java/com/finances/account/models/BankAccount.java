@@ -16,14 +16,15 @@ import java.util.UUID;
 @Table(name = "bank_account")
 public class BankAccount {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private final UUID id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    private String name;
 
     @OneToMany(mappedBy = "bankAccount")
     private List<Transaction> transactions;
 
     public BankAccount() {
-        id = UUID.randomUUID();
         transactions = new ArrayList<>();
     }
 
