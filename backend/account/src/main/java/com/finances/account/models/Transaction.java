@@ -1,5 +1,6 @@
 package com.finances.account.models;
 
+import com.finances.account.utils.Currencies;
 import com.finances.account.utils.TransactionCategory;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -35,6 +36,9 @@ public class Transaction {
     @Enumerated(EnumType.STRING)
     private TransactionCategory category;
 
+    @Enumerated(EnumType.STRING)
+    private Currencies currency;
+
     private int amount; // in cents
-    private String currency;
+
 }
