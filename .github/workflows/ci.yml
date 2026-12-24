@@ -3,9 +3,9 @@ name: CI pipeline
 # 1. Trigger - push or pr to main in github
 on:
   push:
-    branches: [main]
+    branches: ["main"]
   pull_request:
-    branches: [main]
+    branches: ["main"]
 
 # 2. Jobs - tasks done during the pipeline
 jobs:
@@ -27,6 +27,7 @@ jobs:
 
       # Step 3: build using maven, run tests
       - name: Build and run tests
+        working-directory: ./backend
         run: ./mvnw test
 
 
