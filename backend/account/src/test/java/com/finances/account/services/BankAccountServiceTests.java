@@ -4,12 +4,16 @@ import com.finances.account.components.respositories.BankAccountRepository;
 import com.finances.account.components.services.BankAccountService;
 import com.finances.account.exceptions.BankAccountNotFoundException;
 import com.finances.account.models.BankAccount;
+import com.finances.account.models.Transaction;
 import com.finances.account.models.dtos.BankAccountDTO;
+import com.finances.account.models.dtos.TransactionDTO;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -29,6 +33,9 @@ public class BankAccountServiceTests {
 
     @InjectMocks
     private BankAccountService bankAccountService;
+
+    @Captor
+    private ArgumentCaptor<BankAccount> bankAccountCaptor;
 
     @Test
     void getBankAccounts_whenBankAccountsExists_returnsValidDTO() {
@@ -53,6 +60,7 @@ public class BankAccountServiceTests {
         assertEquals("Capital One", result.get(1).name());
         assertEquals("American Express", result.get(2).name());
 
+        // Verify it was only called once
         verify(bankAccountRepository).findAll();
     }
 
@@ -67,6 +75,7 @@ public class BankAccountServiceTests {
         // assertions about the results
         assertTrue(result.isEmpty());
 
+        // Verify it was only called once
         verify(bankAccountRepository).findAll();
     }
 
@@ -81,6 +90,7 @@ public class BankAccountServiceTests {
         assertThrows(BankAccountNotFoundException.class,
                 () -> bankAccountService.getBankAccountById(invalidId));
 
+        // Verify it was only called once
         verify(bankAccountRepository).findById(invalidId);
     }
 
@@ -98,5 +108,33 @@ public class BankAccountServiceTests {
 
         assertEquals(id, result.id());
         assertEquals("Chase Bank", result.name());
+
+        // Verify it was only called once
+        verify(bankAccountRepository).findById(id);
+    }
+
+    @Test
+    void createBankAccount_createsFindableAccount() {
+        BankAccountDTO.Request req = new BankAccountDTO.Request("Chase Bank");
+        BankAccount saved = new BankAccount();
+        saved.setName("Chase Bank");
+        saved.setId(UUID.fromString("00000000-0000-0000-0000-000000000000"));
+        BankAccountDTO.Response expectedRes = new BankAccountDTO.Response(saved.getId(), saved.getName());
+
+        when(bankAccountRepository.save(any(BankAccount.class)))
+                .thenReturn(saved);
+
+        BankAccountDTO.Response realRes = bankAccountService.createBankAccount(req);
+
+        assertEquals(expectedRes, realRes);
+
+        // Verify one call, and capture the BankAccount
+        verify(bankAccountRepository).save(bankAccountCaptor.capture());
+
+        BankAccount capturedAccount = bankAccountCaptor.getValue();
+
+        assertEquals("Chase Bank", capturedAccount.getName());
+        assertNotNull(capturedAccount.getTransactions());
+        assertTrue(capturedAccount.getTransactions().isEmpty());
     }
 }

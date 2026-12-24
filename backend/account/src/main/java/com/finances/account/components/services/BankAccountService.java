@@ -20,14 +20,15 @@ public class BankAccountService {
     }
 
     @Transactional
-    public void createBankAccount(BankAccountDTO.Request req) {
+    public BankAccountDTO.Response createBankAccount(BankAccountDTO.Request req) {
         BankAccount entity = new BankAccount();
 
         entity.setName(req.name());
         entity.setTransactions(new ArrayList<>() {
         });
 
-        bankAccountRepository.save(entity);
+        BankAccount saved  = bankAccountRepository.save(entity);
+        return new BankAccountDTO.Response(saved.getId(), saved.getName());
     }
 
     @Transactional(readOnly = true)
