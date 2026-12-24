@@ -11,6 +11,21 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest # Runner
+    container: node:20-bookworm-slim
+
+    services:
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: accounts
+
+        # Health checks - make sure Postgres is not having issues before we try to connect and break the pipeline
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     # Sequential actions to perform
     steps:
@@ -29,5 +44,12 @@ jobs:
       - name: Build and run tests
         working-directory: ./backend/account
         run: ./mvnw test
-
+        env:
+          # The hostname used to communicate with the PostgreSQL service container
+          DB_USER: postgres
+          # The default PostgreSQL port
+          DB_PORT: 5432
+          # The Postgres password (THIS IS MY REAL PASSWORD OH NO!!!)
+          DB_PASSWORD: postgres
+          DB_URL: postgres
 
