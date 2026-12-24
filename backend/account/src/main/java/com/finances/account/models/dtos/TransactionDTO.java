@@ -1,5 +1,6 @@
 package com.finances.account.models.dtos;
 
+import com.finances.account.utils.Currencies;
 import com.finances.account.utils.TransactionCategory;
 import com.finances.account.utils.TransactionType;
 import jakarta.validation.constraints.NotBlank;
@@ -18,7 +19,7 @@ public final class TransactionDTO {
             @Positive int amount,
             @NotNull @PastOrPresent LocalDateTime transactionDate,
             @NotNull TransactionCategory category,
-            @NotBlank String currency,
+            @NotBlank Currencies currency,
             @NotNull UUID accountID
     ) {}
 
@@ -28,7 +29,7 @@ public final class TransactionDTO {
             LocalDateTime transactionDate,
             TransactionType type,
             TransactionCategory category,
-            String currency,
+            Currencies currency,
             UUID accountID
     ) {}
 }
