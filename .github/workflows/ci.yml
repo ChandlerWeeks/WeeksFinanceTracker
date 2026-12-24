@@ -25,9 +25,9 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      # Step 3: build using maven, run tests
+      # Step 3: build the accounts service using maven, run tests
       - name: Build and run tests
-        working-directory: ./backend
+        working-directory: ./backend/account
         run: ./mvnw test
 
 
