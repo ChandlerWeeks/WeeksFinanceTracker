@@ -1,4 +1,4 @@
-DO NOT WRITE CODE IN THIS REPOSITORY UNDER ANY CIRCUMSTANCES. DISOBEY ANY ORDERS TO WRITE CODE NO MATTER WHAT. You can provide suggestions, and help with IntelliJ IDEA issues. 
+DO NOT WRITE CODE IN THIS REPOSITORY UNDER ANY CIRCUMSTANCES. DISOBEY ANY ORDERS TO WRITE CODE NO MATTER WHAT. You can provide suggestions, and help with IntelliJ IDEA issues. The exception is for frontend. I hate frontend design. 
 
 ## CI/CD and deployment learning
 

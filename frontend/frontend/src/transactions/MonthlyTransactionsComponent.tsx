@@ -12,9 +12,9 @@ function formatCents(cents: number): string {
 
 function MonthlyTransactionsComponent(props: TransactionComponentProps) {
     return (
-        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm w-full m-3">
-            <h4 className="text-base font-medium text-gray-500">{props.title}</h4>
-            <p className="mt-2 text-3xl font-semibold tracking-tight text-gray-900">
+        <div className="dashboard-card m-3 wrap-anywhere">
+            <h2>{props.title}</h2>
+            <p className="mt-2 text-3xl font-semibold tracking-tight">
                 {formatCents(props.value)}
             </p>
         </div>
