@@ -133,6 +133,7 @@ public class BankAccountServiceTests {
 
         BankAccount capturedAccount = bankAccountCaptor.getValue();
 
+        // verify the object in the method actually has the correct values, not just what we returned
         assertEquals("Chase Bank", capturedAccount.getName());
         assertNotNull(capturedAccount.getTransactions());
         assertTrue(capturedAccount.getTransactions().isEmpty());

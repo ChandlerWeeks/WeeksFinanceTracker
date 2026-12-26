@@ -1,4 +1,4 @@
-interface Transaction {
+export interface Transaction {
     amount: number;
     currency: string;
     type: "DEPOSIT" | "WITHDRAW";

@@ -1,6 +1,8 @@
 {
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "chart.js": "^4.6.4",
+    "react-chartjs-2": "^6.0.2",
     "tailwindcss": "^4.3.5"
   }
 }
