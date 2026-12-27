@@ -15,6 +15,7 @@ public final class TransactionDTO {
 
     private TransactionDTO() {}
 
+    // no transaction type because its captured in the HTTP method
     public record Request(
             @Positive int amount,
             @NotNull @PastOrPresent LocalDateTime transactionDate,

@@ -1,5 +1,6 @@
 package com.finances.account.models;
 
+import com.finances.account.models.dtos.TransactionDTO;
 import com.finances.account.utils.Currencies;
 import com.finances.account.utils.TransactionCategory;
 import jakarta.persistence.*;
@@ -41,4 +42,24 @@ public class Transaction {
 
     private int amount; // in cents
 
+    public Transaction(BankAccount bankAccount, LocalDateTime transactionDate,
+                       TransactionType type, TransactionCategory category,
+                       Currencies currency, int amount) {
+        this.bankAccount = bankAccount;
+        this.transactionDate = transactionDate;
+        this.type = type;
+        this.category = category;
+        this.currency = currency;
+        this.amount = amount;
+    }
+
+    // Does a DTO match an object
+    boolean equals(TransactionDTO.Response response) {
+        return (response.accountID() == getBankAccount().getId()) && (response.amount() == getAmount())
+                && (response.category() == getCategory())
+                && (response.currency() == getCurrency())
+                && (response.id() == getId())
+                && (response.transactionDate()) == getTransactionDate()
+                && (response.type() == getType());
+    }
 }

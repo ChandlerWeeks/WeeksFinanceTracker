@@ -27,7 +27,7 @@ import java.util.UUID;
 
 
 @ExtendWith(MockitoExtension.class) // initialize mockito annotations
-public class BankAccountServiceTests {
+class BankAccountServiceTests {
     @Mock
     private BankAccountRepository bankAccountRepository;
 
