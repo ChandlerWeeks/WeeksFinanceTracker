@@ -14,11 +14,24 @@ jobs:
     container: node:20-bookworm-slim
 
     services:
-      postgres:
+      postgres_bank_accounts:
         image: postgres
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: accounts
+
+        # Health checks - make sure Postgres is not having issues before we try to connect and break the pipeline
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      postgres_users:
+        image: postgres
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: users
 
         # Health checks - make sure Postgres is not having issues before we try to connect and break the pipeline
         options: >-
@@ -41,7 +54,7 @@ jobs:
           distribution: 'temurin'
 
       # Step 3: build the accounts service using maven, run tests
-      - name: Build and run tests
+      - name: Build and run account tests
         working-directory: ./backend/account
         run: ./mvnw test
         env:
@@ -51,5 +64,16 @@ jobs:
           DB_PORT: 5432
           # The Postgres password (THIS IS MY REAL PASSWORD OH NO!!!)
           DB_PASSWORD: postgres
-          DB_URL: postgres
+          DB_URL: postgres_bank_accounts
 
+      - name: Build and run User accounts tests
+        working-directory: ./backend/user
+        run: ./mvnw test
+        env:
+          # The hostname used to communicate with the PostgreSQL service container
+          DB_USER: postgres
+          # The default PostgreSQL port
+          DB_PORT: 5432
+          # The Postgres password (THIS IS MY REAL PASSWORD OH NO!!!)
+          DB_PASSWORD: postgres
+          DB_URL: postgres_users
