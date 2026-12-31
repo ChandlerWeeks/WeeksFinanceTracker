@@ -1,5 +1,5 @@
 import { useState, type ComponentProps } from "react";
-import { login, register, saveUser } from "./auth.ts";
+import { login, register } from "./auth.ts";
 
 function Field({ label, type, ...props }: ComponentProps<"input"> & { label: string }) {
     const [visible, setVisible] = useState(false);
@@ -55,9 +55,7 @@ export default function AuthPage({ onSignIn }: { onSignIn: (username: string) =>
                 setCreated(username);
                 setRegistering(false);
             } else {
-                await login(username, value("password"));
-                saveUser(username, form.has("remember"));
-                onSignIn(username);
+                onSignIn(await login(username, value("password")));
             }
         } catch (reason) {
             setError((reason as Error).message);
@@ -93,12 +91,7 @@ export default function AuthPage({ onSignIn }: { onSignIn: (username: string) =>
                         autoComplete="username"
                     />
                     <Field label="Password" name="password" type="password" placeholder="••••••••" autoComplete={registering ? "new-password" : "current-password"} />
-                    {registering
-                        ? <Field label="Verify Password" name="verify" type="password" placeholder="••••••••" autoComplete="new-password" />
-                        : <label className="flex w-fit items-center gap-2 text-sm">
-                            <input type="checkbox" name="remember" className="size-4 accent-[#1a73e8]" />
-                            Remember me
-                        </label>}
+                    {registering && <Field label="Verify Password" name="verify" type="password" placeholder="••••••••" autoComplete="new-password" />}
                     {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
                     <button
                         disabled={pending}

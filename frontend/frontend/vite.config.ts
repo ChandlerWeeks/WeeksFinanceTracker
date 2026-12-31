@@ -11,6 +11,7 @@ export default defineConfig({
   },
   server: {
     proxy: {
+      '/logout': 'http://localhost:8080',
       '/auth': 'http://localhost:8080',
       '/transactions': 'http://localhost:8081',
       '/api': {

@@ -1,11 +1,50 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import AuthPage from "./auth/AuthPage.tsx";
-import { clearUser, savedUser } from "./auth/auth.ts";
+import { currentUser, logout } from "./auth/auth.ts";
 import Dashboard from "./transactions/Dashboard.tsx";
 import { shiftMonth } from "./transactions/chartData.ts";
 
 function App() {
-    const [user, setUser] = useState(savedUser);
+    const [user, setUser] = useState<string | null>();
+    const [checkFailed, setCheckFailed] = useState(false);
+    const [signingOut, setSigningOut] = useState(false);
+    const [logoutFailed, setLogoutFailed] = useState(false);
+
+    const endSession = useCallback(() => {
+        setUser(null);
+        setLogoutFailed(false);
+    }, []);
+
+    useEffect(() => {
+        if (user !== undefined || checkFailed) return;
+        const controller = new AbortController();
+        currentUser(controller.signal).then(username => {
+            if (!controller.signal.aborted) setUser(username);
+        }).catch(() => {
+            if (!controller.signal.aborted) setCheckFailed(true);
+        });
+        return () => controller.abort();
+    }, [user, checkFailed]);
+
+    useEffect(() => {
+        if (!user || signingOut) return;
+        // Check once at the server timeout. Frequent polling would keep an idle session alive.
+        const timer = window.setTimeout(() => setUser(undefined), 30 * 60 * 1000);
+        return () => window.clearTimeout(timer);
+    }, [user, signingOut]);
+
+    async function signOut() {
+        setSigningOut(true);
+        try {
+            await logout();
+            endSession();
+        } catch {
+            setLogoutFailed(true);
+        } finally {
+            setSigningOut(false);
+        }
+    }
+
     const [month, setMonth] = useState(() => shiftMonth(new Date(), 0));
     const title = month.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
@@ -29,6 +68,12 @@ function App() {
         );
     }
 
+    if (user === undefined) return (
+        <main className="grid min-h-screen place-content-center gap-3 bg-slate-50 text-slate-700">
+            <p role="status">{checkFailed ? "Could not check your session." : "Checking your session…"}</p>
+            {checkFailed && <button className="text-indigo-700 underline" onClick={() => setCheckFailed(false)}>Try again</button>}
+        </main>
+    );
     if (!user) return <AuthPage onSignIn={setUser} />;
 
     return (
@@ -85,17 +130,16 @@ function App() {
                     <span className="max-w-40 truncate">{user}</span>
                     <button
                         type="button"
-                        onClick={() => {
-                            clearUser();
-                            setUser(null);
-                        }}
+                        disabled={signingOut}
+                        onClick={signOut}
                         className="h-8 cursor-pointer rounded-lg border border-slate-200 bg-white px-3 font-medium hover:bg-indigo-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-indigo-600"
                     >
-                        Sign out
+                        {signingOut ? "Signing out…" : "Sign out"}
                     </button>
                 </div>
             </header>
-            <Dashboard month={month} />
+            {logoutFailed && <p role="alert" className="m-3 text-center text-red-700">Could not sign out. Please try again.</p>}
+            <Dashboard month={month} onUnauthorized={endSession} />
         </main>
     );
 }
