@@ -11,7 +11,8 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/transactions': 'http://localhost:8080',
+      '/auth': 'http://localhost:8080',
+      '/transactions': 'http://localhost:8081',
       '/api': {
         target: 'http://localhost:8080',
         changeOrigin: true,
